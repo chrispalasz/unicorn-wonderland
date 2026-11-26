@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Unicorn Wonderland Family Play</title>
+<link rel="stylesheet" href="./style.css?v=counters"><link rel="stylesheet" href="./family.css?v=room-history">
+</head>
+<body><main>
+<div id="world"></div>
+<div id="hud" hidden>
+  <div id="live-scores" class="scoreboard" role="list" aria-label="Play totals"></div>
+<button id="home" aria-label="Home">&#8962;</button>
+<button id="sound" aria-label="Sound on" aria-pressed="true">&#9835;</button>
+<button id="share" aria-label="Show room QR code">▦</button>
+<button id="special" aria-label="Special movement"></button>
+<button id="attack" aria-label="Area attack"></button>
+</div>
+<section id="cover"><div class="card">
+<h1>Unicorn Wonderland</h1>
+<div id="modes" class="family-actions">
+<a href="./solo.html">Play Alone</a><button type="button" id="create">Create Game</button>
+</div>
+<p id="status" role="status" hidden></p>
+<div id="animals" class="character-choices" hidden>
+<button class="character" data-character="unicorn" aria-label="Play as unicorn"><span></span></button>
+<button class="character" data-character="giraffe" aria-label="Play as giraffe"><span></span></button>
+<button class="character" data-character="shark" aria-label="Play as shark"><span></span></button>
+</div>
+<button id="lobby-share" type="button" hidden>Show invite QR</button>
+</div></section>
+<dialog id="invite" aria-labelledby="invite-title">
+  <div class="invite-panel">
+    <header class="invite-header">
+      <h2 id="invite-title">Scan to join</h2>
+      <form method="dialog"><button id="close-invite" type="submit" aria-label="Close QR code" autofocus>&times;</button></form>
+    </header>
+    <div class="invite-body">
+      <img id="room-qr" width="240" height="240" alt="Private room QR code">
+      <div class="invite-details">
+        <p>Use the camera on another device on this Wi-Fi.</p>
+        <input id="room-link" aria-label="Private invite link" readonly>
+        <form method="dialog"><button class="plain" aria-label="Close invite">Done</button></form>
+      </div>
+    </div>
+  </div>
+</dialog>
+<dialog id="pause" aria-label="Family menu"><div class="family-actions">
+<button id="resume">Keep Playing</button><button id="finish">Leave Game</button>
+</div></dialog>
+<section id="farewell" hidden tabindex="-1" aria-labelledby="farewell-title"><div class="farewell-card">
+<div class="farewell-art" aria-hidden="true"><div class="bye-shadow"></div><div class="bye-animal"></div></div>
+<h2 id="farewell-title">See you next time!</h2>
+  <div id="final-scores" class="scoreboard" role="list" aria-label="Final totals"></div>
+  <button id="end-game">End Game</button>
+</div></section>
+</main>
+<script src="./phaser.min.js"></script><script type="module" src="./family-client.js?v=room-history"></script>
+</body></html>
