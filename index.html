@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Unicorn Wonderland</title>
+  <meta name="theme-color" content="#9dcc89">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="./site.webmanifest">
+  <link rel="apple-touch-icon" href="./assets/icon-180.png">
+  <link rel="icon" type="image/png" href="./assets/icon-192.png">
+  <link rel="stylesheet" href="./style.css?v=counters">
+</head>
+<body>
+  <main>
+    <div id="world"></div>
+    <div id="hud" hidden>
+  <div id="live-scores" class="scoreboard" role="list" aria-label="Play totals"></div>
+      <button id="home" aria-label="Home"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#f6a883" stroke="#bb7164" stroke-width="2" d="M10 22 24 9l14 13v16H10Z"/><path stroke="#bb7164" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="none" d="m7 24 17-16 17 16"/><path fill="#fff0d5" d="M20 27h8v11h-8z"/></svg></button>
+      <button id="sound" aria-label="Sound on" aria-pressed="true"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#6ab59c" stroke="#438677" stroke-width="2" stroke-linejoin="round" d="M8 19h7l10-8v26l-10-8H8Z"/><path class="waves" fill="none" stroke="#438677" stroke-width="3" stroke-linecap="round" d="M31 17c4 4 4 10 0 14m6-20c8 8 8 18 0 26"/><path class="muted" stroke="#bc6f83" stroke-width="3" stroke-linecap="round" d="m30 20 10 10m0-10-10 10"/></svg></button>
+      <button id="special" aria-label="Special movement"></button>
+      <button id="attack" aria-label="Area attack"></button>
+    </div>
+    <section id="cover">
+      <div class="card">
+        <h1>Unicorn Wonderland</h1>
+        <div class="character-choices" aria-label="Choose an animal">
+          <button class="character" data-character="unicorn" aria-label="Play as unicorn"><span aria-hidden="true"></span></button>
+          <button class="character" data-character="giraffe" aria-label="Play as giraffe"><span aria-hidden="true"></span></button>
+          <button class="character" data-character="shark" aria-label="Play as shark"><span aria-hidden="true"></span></button>
+        </div>
+      </div>
+    </section>
+    <section id="farewell" hidden tabindex="-1" aria-labelledby="farewell-title">
+      <div class="farewell-card">
+        <div class="farewell-art" aria-hidden="true">
+          <div class="bye-shadow"></div><div class="bye-animal"></div>
+        </div>
+        <h2 id="farewell-title">See you next time!</h2>
+  <div id="final-scores" class="scoreboard" role="list" aria-label="Final totals"></div>
+  <button id="end-game">End Game</button>
+      </div>
+    </section>
+    <dialog id="pause" aria-label="Pause">
+      <div class="choices">
+        <button id="resume" class="pause-choice">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#76b995" stroke="#428a6e" stroke-width="2" stroke-linejoin="round" d="M17 10c-2-1-5 0-5 3v22c0 3 3 4 5 3l20-11c2-1 2-4 0-5Z"/><path fill="none" stroke="#d4f3cb" stroke-width="2" stroke-linecap="round" d="M17 16v13"/></svg>
+          <span>Keep Playing</span>
+        </button>
+        <button id="finish" class="pause-choice">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#eaa784" stroke="#b77563" stroke-width="2" stroke-linejoin="round" d="M10 23 24 8l14 15v15H10Z"/><path stroke="#aa685c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none" d="m6 24 18-17 18 17"/><path fill="#fdf2cd" d="M20 25h8v13h-8z"/></svg>
+          <span>Finish Playing</span>
+        </button>
+      </div>
+    </dialog>
+  </main>
+  <script src="./phaser.min.js"></script>
+  <script type="module" src="./game.js?v=counters"></script>
+  <script src="./offline.js" defer></script>
+</body>
+</html>
